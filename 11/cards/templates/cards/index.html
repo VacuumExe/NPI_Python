@@ -1,0 +1,33 @@
+{% extends "cards/base.html" %}
+{% block content %}
+  {% if card %}
+    <section>
+      <p class="muted">
+        Карточка {{ page.number }} из {{ page.paginator.count }}
+      </p>
+      <h2>{{ card.question }}</h2>
+      <details>
+        <summary>Показать ответ</summary>
+        <p>{{ card.answer|linebreaksbr }}</p>
+      </details>
+    </section>
+    <nav>
+      {% if page.has_previous %}
+        <a href="?page={{ page.previous_page_number }}">
+          ← Назад
+        </a>
+      {% else %}
+        <span class="muted">← Назад</span>
+      {% endif %}
+      {% if page.has_next %}
+        <a class="button" href="?page={{ page.next_page_number }}">
+          Далее →
+        </a>
+      {% else %}
+        <a class="button" href="?page=1">Начать сначала</a>
+      {% endif %}
+    </nav>
+  {% else %}
+    <section>Карточек пока нет. Добавьте первую карточку.</section>
+  {% endif %}
+{% endblock %}
